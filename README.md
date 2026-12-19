@@ -32,3 +32,4 @@ GitHub Pages serves a dated export. To refresh it, build with VITE_DEMO=true npm
 - [ADR 001 — Snapshot replacement](docs/001-snapshot.md)
 - [ADR 002 — Inflation compounding](docs/002-compounding.md)
 - [ADR 003 — Static preview and live API](docs/003-static-preview.md)
+- [ADR 004 — Real cash flows and inflation scenarios](docs/004-scenarios.md)

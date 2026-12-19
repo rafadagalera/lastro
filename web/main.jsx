@@ -1,3 +1,4 @@
+import Lab from "./Lab";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -62,6 +63,10 @@ const label = (m) =>
     .replace(" de ", " ");
 const demo = import.meta.env.VITE_DEMO === "true";
 function Dashboard({ points, fetched }) {
+  React.useEffect(() => {
+    if (location.hash === "#simulador")
+      document.getElementById("simulador")?.scrollIntoView();
+  }, []);
   const [span, range] = useState(points.length >= 35 ? 24 : 12),
     [metric, choose] = useState("annual"),
     [amount, edit] = useState("1000");
@@ -88,6 +93,7 @@ function Dashboard({ points, fetched }) {
           </svg>
           Lastro
         </strong>
+        <a href="#simulador">Simulador</a>
         <a href="https://github.com/rafadagalera/lastro">
           GitHub <Icon />
         </a>
@@ -118,7 +124,7 @@ function Dashboard({ points, fetched }) {
         <div className="workspace">
           <article>
             <h2>Histórico do IPCA</h2>
-            <nav>
+            <nav aria-label="Indicador e período">
               <select
                 aria-label="Indicador"
                 value={metric}
@@ -133,7 +139,7 @@ function Dashboard({ points, fetched }) {
                   .map((n) => (
                     <button
                       key={n}
-                      aria-label={n + " meses"}
+                      aria-label={n + "m, " + n + " meses"}
                       aria-pressed={n === span}
                       onClick={() => range(n)}
                     >
@@ -181,7 +187,7 @@ function Dashboard({ points, fetched }) {
                 />
               </AreaChart>
             </ResponsiveContainer>
-            <nav>
+            <nav aria-label="Exportação do histórico">
               <span>
                 {label(series[0].month)} — {label(last.month)}
               </span>
@@ -224,6 +230,7 @@ function Dashboard({ points, fetched }) {
             <Engraving />
           </aside>
         </div>
+        <Lab points={points} />
         <footer>
           <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/12?formato=json">
             IBGE via Banco Central · SGS 433 <Icon />
