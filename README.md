@@ -25,3 +25,10 @@ React compounds monthly factors (1 + rate / 100) before rounding. Every rolling 
 ## Static preview
 
 GitHub Pages serves a dated export. To refresh it, build with VITE_DEMO=true npm run build in web, copy the static directory contents to the host and save the running API response as snapshot.json alongside index.html. Build again without VITE_DEMO for the connected version.
+
+## Design and architecture
+
+- [Dashboard design system](DESIGN.md)
+- [ADR 001 — Snapshot replacement](docs/001-snapshot.md)
+- [ADR 002 — Inflation compounding](docs/002-compounding.md)
+- [ADR 003 — Static preview and live API](docs/003-static-preview.md)
